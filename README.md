@@ -13,6 +13,27 @@ enforce request payload constraints.
 - Lombok
 - Maven (via the bundled `mvnw` wrapper)
 
+## Package structure
+
+The application code lives under `com.agileactors.transaction_api`, organized
+in a standard layered Spring Boot layout:
+
+```
+src/
+├── main/
+│   ├── java/com/agileactors/transaction_api/
+│   │   ├── config/                          # Spring configuration beans
+│   │   ├── controller/                      # REST controllers (HTTP layer)
+│   │   ├── service/                         # Business logic
+│   │   ├── repository/                      # Spring Data repositories
+│   │   ├── entity/                          # JPA entities (persistence model)
+│   │   ├── dto/                             # Request/response payloads
+│   │   ├── mapper/                          # Entity ↔ DTO mappers
+│   │   └── exception/                       # Custom exceptions & handlers
+│   └── resources/
+└── test/
+```
+
 ## Prerequisites
 
 - JDK 21 installed and on `PATH` (verify with `java -version`)
